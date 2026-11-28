@@ -164,7 +164,7 @@ export const authService = {
     error?: string;
   }> {
     const { data, error } = await supabase.auth.signUp({
-      email: params.email.trim(),
+      email: params.email.trim().toLowerCase(),
       password: params.password,
       options: {
         data: {
@@ -180,7 +180,31 @@ export const authService = {
     });
 
     if (error) {
+      const msg = error.message.toLowerCase();
+      if (
+        msg.includes('already registered') ||
+        msg.includes('already exists') ||
+        msg.includes('duplicate')
+      ) {
+        return {
+          success: false,
+          error: 'Account already exists with this email. Please sign in instead.',
+        };
+      }
       return { success: false, error: error.message };
+    }
+
+    // When email confirmation is enabled in Supabase, signUp with an existing
+    // email returns a user object with an empty identities array instead of an error.
+    if (
+      data.user &&
+      Array.isArray(data.user.identities) &&
+      data.user.identities.length === 0
+    ) {
+      return {
+        success: false,
+        error: 'Account already exists with this email. Please sign in instead.',
+      };
     }
 
     if (!data.session || !data.user) {
