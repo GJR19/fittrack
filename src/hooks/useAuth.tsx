@@ -1,6 +1,6 @@
 import React, { createContext, useContext, useEffect, useState } from 'react';
 import { supabase } from '../lib/supabaseClient';
-import { authService } from '../services/authService';
+import { authService, RegisterParams } from '../services/authService';
 import { AuthState, UserProfile } from '../types';
 
 interface AuthContextValue extends AuthState {
@@ -9,15 +9,17 @@ interface AuthContextValue extends AuthState {
     email: string,
     password: string
   ) => Promise<{ success: boolean; error?: string }>;
-  register: (params: {
-    fullName: string;
-    email: string;
-    password: string;
-  }) => Promise<{
+  register: (params: RegisterParams) => Promise<{
     success: boolean;
     needsEmailConfirmation?: boolean;
     error?: string;
   }>;
+  sendPasswordResetEmail: (
+    email: string
+  ) => Promise<{ success: boolean; error?: string }>;
+  updatePassword: (
+    newPassword: string
+  ) => Promise<{ success: boolean; error?: string }>;
   updateProfile: (profile: UserProfile) => Promise<void>;
   logout: () => Promise<void>;
 }
@@ -85,11 +87,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
     return { success: false, error: res.error };
   };
 
-  const register = async (params: {
-    fullName: string;
-    email: string;
-    password: string;
-  }) => {
+  const register = async (params: RegisterParams) => {
     const res = await authService.register(params);
     if (res.success && res.user) {
       setState({ isAuthenticated: true, user: res.user });
@@ -99,6 +97,14 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
       needsEmailConfirmation: res.needsEmailConfirmation,
       error: res.error,
     };
+  };
+
+  const sendPasswordResetEmail = async (email: string) => {
+    return authService.sendPasswordResetEmail(email);
+  };
+
+  const updatePassword = async (newPassword: string) => {
+    return authService.updatePassword(newPassword);
   };
 
   const updateProfile = async (profile: UserProfile) => {
@@ -118,6 +124,8 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
         loading,
         login,
         register,
+        sendPasswordResetEmail,
+        updatePassword,
         updateProfile,
         logout,
       }}

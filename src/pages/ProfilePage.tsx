@@ -1,12 +1,12 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Check, LogOut, Save, UserCheck } from 'lucide-react';
+import { Check, Lock, LogOut, Save, UserCheck } from 'lucide-react';
 import { SectionLabel } from '../components/common/SectionLabel';
 import { FITNESS_GOALS, WORKOUT_TYPES } from '../data/demoData';
 import { useAuth } from '../hooks/useAuth';
 
 export const ProfilePage: React.FC = () => {
-  const { user, updateProfile, logout } = useAuth();
+  const { user, updateProfile, updatePassword, logout } = useAuth();
   const navigate = useNavigate();
 
   const [fullName, setFullName] = useState(user?.fullName ?? '');
@@ -25,6 +25,38 @@ export const ProfilePage: React.FC = () => {
   const [savedNotice, setSavedNotice] = useState(false);
   const [saveError, setSaveError] = useState('');
   const [saving, setSaving] = useState(false);
+
+  const [newPassword, setNewPassword] = useState('');
+  const [confirmNewPassword, setConfirmNewPassword] = useState('');
+  const [passwordSaved, setPasswordSaved] = useState(false);
+  const [passwordError, setPasswordError] = useState('');
+  const [updatingPassword, setUpdatingPassword] = useState(false);
+
+  const handlePasswordUpdate = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setPasswordError('');
+    setPasswordSaved(false);
+    if (newPassword.length < 6) {
+      setPasswordError('Password must be at least 6 characters.');
+      return;
+    }
+    if (newPassword !== confirmNewPassword) {
+      setPasswordError('Passwords do not match.');
+      return;
+    }
+
+    setUpdatingPassword(true);
+    const res = await updatePassword(newPassword);
+    setUpdatingPassword(false);
+    if (!res.success) {
+      setPasswordError(res.error || 'Unable to update password.');
+      return;
+    }
+    setNewPassword('');
+    setConfirmNewPassword('');
+    setPasswordSaved(true);
+    window.setTimeout(() => setPasswordSaved(false), 3500);
+  };
 
   const handleSave = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -71,11 +103,9 @@ export const ProfilePage: React.FC = () => {
       </p>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 mt-7 items-start">
-        {/* Left Form Card */}
-        <form
-          onSubmit={handleSave}
-          className="lg:col-span-8 card-surface p-6 space-y-5"
-        >
+        <div className="lg:col-span-8 space-y-6">
+          {/* Personal Details Card */}
+          <form onSubmit={handleSave} className="card-surface p-6 space-y-5">
           <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#FF8A24]">
             PERSONAL DETAILS
           </p>
@@ -211,6 +241,76 @@ export const ProfilePage: React.FC = () => {
             )}
           </div>
         </form>
+
+          {/* Reset Password Card */}
+          <form
+            onSubmit={handlePasswordUpdate}
+            className="card-surface p-6 space-y-5"
+          >
+            <div>
+              <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#FF8A24]">
+                SECURITY
+              </p>
+              <h2 className="font-display font-extrabold uppercase text-lg text-white mt-1.5">
+                RESET PASSWORD
+              </h2>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label className="block font-mono text-[10px] uppercase tracking-[0.16em] text-[#6E7891] mb-1.5">
+                  NEW PASSWORD
+                </label>
+                <input
+                  type="password"
+                  value={newPassword}
+                  onChange={(e) => setNewPassword(e.target.value)}
+                  placeholder="Min 6 characters"
+                  className="input-dark"
+                  required
+                />
+              </div>
+
+              <div>
+                <label className="block font-mono text-[10px] uppercase tracking-[0.16em] text-[#6E7891] mb-1.5">
+                  CONFIRM NEW PASSWORD
+                </label>
+                <input
+                  type="password"
+                  value={confirmNewPassword}
+                  onChange={(e) => setConfirmNewPassword(e.target.value)}
+                  placeholder="Re-enter new password"
+                  className="input-dark"
+                  required
+                />
+              </div>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-4 pt-1">
+              <button
+                type="submit"
+                disabled={updatingPassword}
+                className="btn-dark-outline px-5 py-2.5 border-[#FF6B25]/50 hover:border-[#FF6B25] disabled:opacity-60"
+              >
+                <Lock className="w-3.5 h-3.5" />
+                <span>
+                  {updatingPassword ? 'UPDATING...' : 'UPDATE PASSWORD'}
+                </span>
+              </button>
+              {passwordSaved && (
+                <span className="inline-flex items-center gap-1.5 font-mono text-xs text-emerald-400">
+                  <Check className="w-4 h-4" />
+                  Password updated
+                </span>
+              )}
+              {passwordError && (
+                <span className="font-mono text-xs text-[#EF2929]">
+                  {passwordError}
+                </span>
+              )}
+            </div>
+          </form>
+        </div>
 
         {/* Right Account Card */}
         <div className="lg:col-span-4 card-surface p-6">

@@ -47,11 +47,25 @@ security definer
 set search_path = public
 as $$
 begin
-  insert into public.profiles (id, full_name, email)
+  insert into public.profiles (
+    id,
+    full_name,
+    email,
+    age,
+    height_cm,
+    weight_kg,
+    fitness_goal,
+    preferred_workout_type
+  )
   values (
     new.id,
     coalesce(new.raw_user_meta_data ->> 'full_name', split_part(new.email, '@', 1)),
-    coalesce(new.email, '')
+    coalesce(new.email, ''),
+    nullif(new.raw_user_meta_data ->> 'age', '')::integer,
+    nullif(new.raw_user_meta_data ->> 'height_cm', '')::integer,
+    nullif(new.raw_user_meta_data ->> 'weight_kg', '')::numeric,
+    coalesce(nullif(new.raw_user_meta_data ->> 'fitness_goal', ''), 'Build Muscle & Strength'),
+    coalesce(nullif(new.raw_user_meta_data ->> 'preferred_workout_type', ''), 'Strength Training')
   )
   on conflict (id) do nothing;
   return new;

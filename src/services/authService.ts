@@ -13,6 +13,17 @@ interface ProfileRow {
   preferred_workout_type: string | null;
 }
 
+export interface RegisterParams {
+  fullName: string;
+  email: string;
+  password: string;
+  age?: number;
+  heightCm?: number;
+  weightKg?: number;
+  fitnessGoal?: string;
+  preferredWorkoutType?: string;
+}
+
 function mapRowToProfile(row: ProfileRow): UserProfile {
   return {
     id: row.id,
@@ -27,22 +38,36 @@ function mapRowToProfile(row: ProfileRow): UserProfile {
 }
 
 function fallbackProfileFromAuth(authUser: SupabaseUser): UserProfile {
+  const meta = authUser.user_metadata || {};
   const metaName =
-    (authUser.user_metadata?.full_name as string | undefined) ||
+    (meta.full_name as string | undefined) ||
     authUser.email?.split('@')[0] ||
     'Athlete';
   return {
     id: authUser.id,
     fullName: metaName,
     email: authUser.email ?? '',
-    fitnessGoal: 'Build Muscle & Strength',
-    preferredWorkoutType: 'Strength Training',
+    age: meta.age !== undefined && meta.age !== null ? Number(meta.age) : undefined,
+    heightCm:
+      meta.height_cm !== undefined && meta.height_cm !== null
+        ? Number(meta.height_cm)
+        : undefined,
+    weightKg:
+      meta.weight_kg !== undefined && meta.weight_kg !== null
+        ? Number(meta.weight_kg)
+        : undefined,
+    fitnessGoal:
+      (meta.fitness_goal as string | undefined) || 'Build Muscle & Strength',
+    preferredWorkoutType:
+      (meta.preferred_workout_type as string | undefined) || 'Strength Training',
   };
 }
 
 async function fetchOrCreateProfile(
   authUser: SupabaseUser
 ): Promise<UserProfile> {
+  const fallback = fallbackProfileFromAuth(authUser);
+
   const { data, error } = await supabase
     .from('profiles')
     .select('*')
@@ -50,10 +75,31 @@ async function fetchOrCreateProfile(
     .maybeSingle();
 
   if (data) {
-    return mapRowToProfile(data as ProfileRow);
-  }
+    const existing = data as ProfileRow;
+    const needsSync =
+      (existing.age === null && fallback.age !== undefined) ||
+      (existing.height_cm === null && fallback.heightCm !== undefined) ||
+      (existing.weight_kg === null && fallback.weightKg !== undefined);
 
-  const fallback = fallbackProfileFromAuth(authUser);
+    if (needsSync) {
+      const { data: synced } = await supabase
+        .from('profiles')
+        .update({
+          age: existing.age ?? fallback.age ?? null,
+          height_cm: existing.height_cm ?? fallback.heightCm ?? null,
+          weight_kg: existing.weight_kg ?? fallback.weightKg ?? null,
+          fitness_goal: existing.fitness_goal || fallback.fitnessGoal,
+          preferred_workout_type:
+            existing.preferred_workout_type || fallback.preferredWorkoutType,
+        })
+        .eq('id', authUser.id)
+        .select()
+        .maybeSingle();
+      if (synced) return mapRowToProfile(synced as ProfileRow);
+    }
+
+    return mapRowToProfile(existing);
+  }
 
   if (!error) {
     const { data: inserted } = await supabase
@@ -63,6 +109,9 @@ async function fetchOrCreateProfile(
           id: fallback.id,
           full_name: fallback.fullName,
           email: fallback.email,
+          age: fallback.age ?? null,
+          height_cm: fallback.heightCm ?? null,
+          weight_kg: fallback.weightKg ?? null,
           fitness_goal: fallback.fitnessGoal,
           preferred_workout_type: fallback.preferredWorkoutType,
         },
@@ -108,11 +157,7 @@ export const authService = {
     return { success: true, user: profile };
   },
 
-  async register(params: {
-    fullName: string;
-    email: string;
-    password: string;
-  }): Promise<{
+  async register(params: RegisterParams): Promise<{
     success: boolean;
     user?: UserProfile;
     needsEmailConfirmation?: boolean;
@@ -124,6 +169,12 @@ export const authService = {
       options: {
         data: {
           full_name: params.fullName.trim(),
+          age: params.age ?? null,
+          height_cm: params.heightCm ?? null,
+          weight_kg: params.weightKg ?? null,
+          fitness_goal: params.fitnessGoal || 'Build Muscle & Strength',
+          preferred_workout_type:
+            params.preferredWorkoutType || 'Strength Training',
         },
       },
     });
@@ -141,6 +192,30 @@ export const authService = {
 
     const profile = await fetchOrCreateProfile(data.user);
     return { success: true, user: profile };
+  },
+
+  async sendPasswordResetEmail(
+    email: string
+  ): Promise<{ success: boolean; error?: string }> {
+    const { error } = await supabase.auth.resetPasswordForEmail(email.trim(), {
+      redirectTo: `${window.location.origin}/reset-password`,
+    });
+    if (error) {
+      return { success: false, error: error.message };
+    }
+    return { success: true };
+  },
+
+  async updatePassword(
+    newPassword: string
+  ): Promise<{ success: boolean; error?: string }> {
+    const { error } = await supabase.auth.updateUser({
+      password: newPassword,
+    });
+    if (error) {
+      return { success: false, error: error.message };
+    }
+    return { success: true };
   },
 
   async updateProfile(updated: UserProfile): Promise<UserProfile> {

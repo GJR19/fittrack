@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Link, Navigate, useNavigate } from 'react-router-dom';
 import { CheckCircle2, Play } from 'lucide-react';
 import { Logo } from '../components/common/Logo';
+import { FITNESS_GOALS, WORKOUT_TYPES } from '../data/demoData';
 import { useAuth } from '../hooks/useAuth';
 
 const AUTH_IMAGE =
@@ -13,6 +14,13 @@ export const RegisterPage: React.FC = () => {
 
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
+  const [age, setAge] = useState('');
+  const [heightCm, setHeightCm] = useState('');
+  const [weightKg, setWeightKg] = useState('');
+  const [fitnessGoal, setFitnessGoal] = useState(FITNESS_GOALS[0]);
+  const [preferredWorkoutType, setPreferredWorkoutType] = useState(
+    WORKOUT_TYPES[0]
+  );
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
   const [error, setError] = useState('');
@@ -44,7 +52,16 @@ export const RegisterPage: React.FC = () => {
     }
 
     setLoading(true);
-    const res = await register({ fullName, email, password });
+    const res = await register({
+      fullName,
+      email,
+      password,
+      age: age ? parseInt(age, 10) : undefined,
+      heightCm: heightCm ? parseInt(heightCm, 10) : undefined,
+      weightKg: weightKg ? parseFloat(weightKg) : undefined,
+      fitnessGoal,
+      preferredWorkoutType,
+    });
     setLoading(false);
     if (!res.success) {
       setError(res.error || 'Could not create account.');
@@ -91,8 +108,8 @@ export const RegisterPage: React.FC = () => {
           <Logo to="/" />
         </div>
 
-        <div className="w-full max-w-[390px] mx-auto my-8">
-          <div className="bg-[#121726] border border-[#252B3B] rounded-[6px] p-7 shadow-2xl">
+        <div className="w-full max-w-[460px] mx-auto my-6">
+          <div className="bg-[#121726] border border-[#252B3B] rounded-[6px] p-6 sm:p-7 shadow-2xl">
             {confirmationSent ? (
               <div className="text-center py-3 space-y-4">
                 <CheckCircle2 className="w-10 h-10 text-emerald-400 mx-auto" />
@@ -114,64 +131,152 @@ export const RegisterPage: React.FC = () => {
                   Create your account
                 </h2>
                 <p className="text-xs text-[#A5AEC0] text-center mt-1">
-                  Start planning workouts and tracking real progress.
+                  Set up your athlete profile and start tracking real progress.
                 </p>
 
-                <form onSubmit={handleSubmit} className="mt-6 space-y-3.5">
-                  <div>
-                    <label className="block text-xs font-medium text-[#D1D6E2] mb-1.5">
-                      Full name
-                    </label>
-                    <input
-                      type="text"
-                      value={fullName}
-                      onChange={(e) => setFullName(e.target.value)}
-                      placeholder="Alex Athlete"
-                      className="input-dark bg-[#181E2E]"
-                      required
-                    />
+                <form onSubmit={handleSubmit} className="mt-5 space-y-3.5">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                      <label className="block text-xs font-medium text-[#D1D6E2] mb-1">
+                        Full name
+                      </label>
+                      <input
+                        type="text"
+                        value={fullName}
+                        onChange={(e) => setFullName(e.target.value)}
+                        placeholder="Alex Athlete"
+                        className="input-dark bg-[#181E2E]"
+                        required
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block text-xs font-medium text-[#D1D6E2] mb-1">
+                        Email address
+                      </label>
+                      <input
+                        type="email"
+                        value={email}
+                        onChange={(e) => setEmail(e.target.value)}
+                        placeholder="you@example.com"
+                        className="input-dark bg-[#181E2E]"
+                        required
+                      />
+                    </div>
                   </div>
 
-                  <div>
-                    <label className="block text-xs font-medium text-[#D1D6E2] mb-1.5">
-                      Email address
-                    </label>
-                    <input
-                      type="email"
-                      value={email}
-                      onChange={(e) => setEmail(e.target.value)}
-                      placeholder="you@example.com"
-                      className="input-dark bg-[#181E2E]"
-                      required
-                    />
+                  <div className="grid grid-cols-3 gap-3">
+                    <div>
+                      <label className="block text-xs font-medium text-[#D1D6E2] mb-1">
+                        Age
+                      </label>
+                      <input
+                        type="number"
+                        min={10}
+                        max={100}
+                        value={age}
+                        onChange={(e) => setAge(e.target.value)}
+                        placeholder="28"
+                        className="input-dark bg-[#181E2E]"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block text-xs font-medium text-[#D1D6E2] mb-1">
+                        Height (cm)
+                      </label>
+                      <input
+                        type="number"
+                        min={80}
+                        max={250}
+                        value={heightCm}
+                        onChange={(e) => setHeightCm(e.target.value)}
+                        placeholder="178"
+                        className="input-dark bg-[#181E2E]"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block text-xs font-medium text-[#D1D6E2] mb-1">
+                        Weight (kg)
+                      </label>
+                      <input
+                        type="number"
+                        min={30}
+                        max={300}
+                        step={0.5}
+                        value={weightKg}
+                        onChange={(e) => setWeightKg(e.target.value)}
+                        placeholder="76"
+                        className="input-dark bg-[#181E2E]"
+                      />
+                    </div>
                   </div>
 
-                  <div>
-                    <label className="block text-xs font-medium text-[#D1D6E2] mb-1.5">
-                      Password
-                    </label>
-                    <input
-                      type="password"
-                      value={password}
-                      onChange={(e) => setPassword(e.target.value)}
-                      placeholder="At least 6 characters"
-                      className="input-dark bg-[#181E2E]"
-                      required
-                    />
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                      <label className="block text-xs font-medium text-[#D1D6E2] mb-1">
+                        Fitness goal
+                      </label>
+                      <select
+                        value={fitnessGoal}
+                        onChange={(e) => setFitnessGoal(e.target.value)}
+                        className="input-dark bg-[#181E2E]"
+                      >
+                        {FITNESS_GOALS.map((g) => (
+                          <option key={g} value={g}>
+                            {g}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+
+                    <div>
+                      <label className="block text-xs font-medium text-[#D1D6E2] mb-1">
+                        Preferred workout
+                      </label>
+                      <select
+                        value={preferredWorkoutType}
+                        onChange={(e) => setPreferredWorkoutType(e.target.value)}
+                        className="input-dark bg-[#181E2E]"
+                      >
+                        {WORKOUT_TYPES.map((w) => (
+                          <option key={w} value={w}>
+                            {w}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
                   </div>
 
-                  <div>
-                    <label className="block text-xs font-medium text-[#D1D6E2] mb-1.5">
-                      Confirm password
-                    </label>
-                    <input
-                      type="password"
-                      value={confirmPassword}
-                      onChange={(e) => setConfirmPassword(e.target.value)}
-                      placeholder="Re-enter your password"
-                      className="input-dark bg-[#181E2E]"
-                      required
-                    />
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                      <label className="block text-xs font-medium text-[#D1D6E2] mb-1">
+                        Password
+                      </label>
+                      <input
+                        type="password"
+                        value={password}
+                        onChange={(e) => setPassword(e.target.value)}
+                        placeholder="Min 6 characters"
+                        className="input-dark bg-[#181E2E]"
+                        required
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block text-xs font-medium text-[#D1D6E2] mb-1">
+                        Confirm password
+                      </label>
+                      <input
+                        type="password"
+                        value={confirmPassword}
+                        onChange={(e) => setConfirmPassword(e.target.value)}
+                        placeholder="Re-enter password"
+                        className="input-dark bg-[#181E2E]"
+                        required
+                      />
+                    </div>
                   </div>
 
                   {error && (
