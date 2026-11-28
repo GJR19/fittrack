@@ -41,7 +41,7 @@ export const AnalyticsCharts: React.FC<AnalyticsChartsProps> = ({ history }) => 
     currentMonday.setDate(now.getDate() - dayOfWeek);
     currentMonday.setHours(0, 0, 0, 0);
 
-    const weeks: { label: string; workouts: number }[] = [];
+    const weeks: { label: string; range: string; workouts: number }[] = [];
     for (let i = 7; i >= 0; i--) {
       const start = new Date(currentMonday);
       start.setDate(currentMonday.getDate() - i * 7);
@@ -54,11 +54,16 @@ export const AnalyticsCharts: React.FC<AnalyticsChartsProps> = ({ history }) => 
         return dt >= start && dt <= end;
       }).length;
 
-      const label = start.toLocaleDateString('en-US', {
+      const displayEnd = i === 0 ? now : end;
+      const label = displayEnd.toLocaleDateString('en-US', {
         day: 'numeric',
         month: 'short',
       });
-      weeks.push({ label, workouts: count });
+      const startLabel = start.toLocaleDateString('en-US', {
+        day: 'numeric',
+        month: 'short',
+      });
+      weeks.push({ label, range: `${startLabel} – ${label}`, workouts: count });
     }
     return weeks;
   }, [history]);
@@ -183,6 +188,14 @@ export const AnalyticsCharts: React.FC<AnalyticsChartsProps> = ({ history }) => 
                 <Tooltip
                   cursor={{ fill: 'rgba(255, 107, 37, 0.08)' }}
                   contentStyle={TOOLTIP_STYLE}
+                  labelFormatter={(_label, payload) =>
+                    (payload?.[0]?.payload as { range?: string } | undefined)
+                      ?.range || String(_label)
+                  }
+                  formatter={(v: number) => [
+                    `${v} workout${v === 1 ? '' : 's'}`,
+                    'Sessions',
+                  ]}
                 />
                 <Bar
                   dataKey="workouts"
