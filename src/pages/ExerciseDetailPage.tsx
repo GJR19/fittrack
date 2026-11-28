@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
+import { Reveal } from '../components/common/Reveal';
 import { EXERCISES } from '../data/exercises';
 
 export const ExerciseDetailPage: React.FC = () => {
@@ -37,7 +38,7 @@ export const ExerciseDetailPage: React.FC = () => {
 
       <div className="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-10 mt-6 items-start">
         {/* Left Image */}
-        <div className="md:col-span-5 lg:col-span-6">
+        <Reveal variant="left" className="md:col-span-5 lg:col-span-6">
           <div className="relative aspect-square max-h-[480px] w-full card-surface overflow-hidden bg-[#0C1018]">
             <img
               src={exercise.imageUrl}
@@ -49,10 +50,10 @@ export const ExerciseDetailPage: React.FC = () => {
               {exercise.category}
             </span>
           </div>
-        </div>
+        </Reveal>
 
         {/* Right Details */}
-        <div className="md:col-span-7 lg:col-span-6">
+        <Reveal variant="right" delay={80} className="md:col-span-7 lg:col-span-6">
           <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#FF8A24]">
             {exercise.category} · {exercise.difficulty}
           </p>
@@ -127,7 +128,7 @@ export const ExerciseDetailPage: React.FC = () => {
               {exercise.equipment}
             </span>
           </div>
-        </div>
+        </Reveal>
       </div>
     </div>
   );

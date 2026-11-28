@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
 import { SectionLabel } from '../common/SectionLabel';
+import { Reveal } from '../common/Reveal';
 
 const TOP_LARGE = {
   title: 'STRENGTH TRAINING',
@@ -88,56 +89,62 @@ export const CategoriesSection: React.FC = () => {
       className="bg-[#0C1018] py-24 border-t border-[#252B3B]/60"
     >
       <div className="max-w-[1240px] mx-auto px-5 sm:px-8">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
-          <div>
-            <SectionLabel text="TRAINING CATEGORIES" />
-            <h2 className="font-editorial font-black uppercase text-4xl sm:text-5xl text-white">
-              EXPLORE YOUR
-              <br />
-              <span className="text-gradient-fire">TRAINING</span>
-            </h2>
-          </div>
+        <Reveal>
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+            <div>
+              <SectionLabel text="TRAINING CATEGORIES" />
+              <h2 className="font-editorial font-black uppercase text-4xl sm:text-5xl text-white">
+                EXPLORE YOUR
+                <br />
+                <span className="text-gradient-fire">TRAINING</span>
+              </h2>
+            </div>
 
-          <Link
-            to="/exercises"
-            className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.16em] text-[#FF8A24] hover:text-white transition-colors"
-          >
-            <span>VIEW THE FULL LIBRARY</span>
-            <ArrowUpRight className="w-3.5 h-3.5" />
-          </Link>
-        </div>
+            <Link
+              to="/exercises"
+              className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.16em] text-[#FF8A24] hover:text-white transition-colors"
+            >
+              <span>VIEW THE FULL LIBRARY</span>
+              <ArrowUpRight className="w-3.5 h-3.5" />
+            </Link>
+          </div>
+        </Reveal>
 
         {/* Asymmetric Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
-          <CategoryTile
-            title={TOP_LARGE.title}
-            image={TOP_LARGE.image}
-            to={`/exercises?category=${encodeURIComponent(TOP_LARGE.categoryParam)}`}
-            className="lg:col-span-2 h-[320px] lg:h-[440px]"
-          />
+          <Reveal delay={60} className="lg:col-span-2">
+            <CategoryTile
+              title={TOP_LARGE.title}
+              image={TOP_LARGE.image}
+              to={`/exercises?category=${encodeURIComponent(TOP_LARGE.categoryParam)}`}
+              className="h-[320px] lg:h-[440px]"
+            />
+          </Reveal>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-4">
-            {TOP_RIGHT.map((item) => (
-              <CategoryTile
-                key={item.title}
-                title={item.title}
-                image={item.image}
-                to={`/exercises?category=${encodeURIComponent(item.categoryParam)}`}
-                className="h-[212px]"
-              />
+            {TOP_RIGHT.map((item, idx) => (
+              <Reveal key={item.title} delay={140 + idx * 90}>
+                <CategoryTile
+                  title={item.title}
+                  image={item.image}
+                  to={`/exercises?category=${encodeURIComponent(item.categoryParam)}`}
+                  className="h-[212px]"
+                />
+              </Reveal>
             ))}
           </div>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-4">
-          {BOTTOM_ROW.map((item) => (
-            <CategoryTile
-              key={item.title}
-              title={item.title}
-              image={item.image}
-              to={`/exercises?category=${encodeURIComponent(item.categoryParam)}`}
-              className="h-[212px]"
-            />
+          {BOTTOM_ROW.map((item, idx) => (
+            <Reveal key={item.title} delay={80 + idx * 90}>
+              <CategoryTile
+                title={item.title}
+                image={item.image}
+                to={`/exercises?category=${encodeURIComponent(item.categoryParam)}`}
+                className="h-[212px]"
+              />
+            </Reveal>
           ))}
         </div>
       </div>

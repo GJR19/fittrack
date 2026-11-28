@@ -94,7 +94,7 @@ export const LoginPage: React.FC = () => {
           <Logo to="/" />
         </div>
 
-        <div className="w-full max-w-[390px] mx-auto my-10">
+        <div className="w-full max-w-[390px] mx-auto my-10 animate-page-enter">
           <div className="bg-[#121726] border border-[#252B3B] rounded-[6px] p-7 shadow-2xl">
             {mode === 'forgot' ? (
               resetSent ? (

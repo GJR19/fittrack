@@ -108,7 +108,7 @@ export const RegisterPage: React.FC = () => {
           <Logo to="/" />
         </div>
 
-        <div className="w-full max-w-[460px] mx-auto my-6">
+        <div className="w-full max-w-[460px] mx-auto my-6 animate-page-enter">
           <div className="bg-[#121726] border border-[#252B3B] rounded-[6px] p-6 sm:p-7 shadow-2xl">
             {confirmationSent ? (
               <div className="text-center py-3 space-y-4">

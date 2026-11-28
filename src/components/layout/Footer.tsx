@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { Logo } from '../common/Logo';
+import { Reveal } from '../common/Reveal';
 import { FOOTER_COLUMNS } from '../../data/navigation';
 import { useAuth } from '../../hooks/useAuth';
 
@@ -12,7 +13,7 @@ export const Footer: React.FC = () => {
 
   return (
     <footer className="bg-[#0C1018] border-t border-[#252B3B] pt-16 pb-8">
-      <div className="max-w-[1240px] mx-auto px-5 sm:px-8">
+      <Reveal className="max-w-[1240px] mx-auto px-5 sm:px-8">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10">
           {/* Brand */}
           <div className="md:col-span-5">
@@ -70,7 +71,7 @@ export const Footer: React.FC = () => {
             </a>
           </p>
         </div>
-      </div>
+      </Reveal>
     </footer>
   );
 };

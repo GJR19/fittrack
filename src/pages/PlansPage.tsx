@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Plus } from 'lucide-react';
 import { SectionLabel } from '../components/common/SectionLabel';
+import { Reveal } from '../components/common/Reveal';
 import { PlanCard } from '../components/workouts/PlanCard';
 import { ConfirmModal } from '../components/common/ConfirmModal';
 import { useFitTrackData } from '../hooks/useFitTrackData';
@@ -41,12 +42,13 @@ export const PlansPage: React.FC = () => {
         </div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5 mt-8">
-          {plans.map((plan) => (
-            <PlanCard
-              key={plan.id}
-              plan={plan}
-              onDelete={(p) => setPlanToDelete(p)}
-            />
+          {plans.map((plan, idx) => (
+            <Reveal key={plan.id} delay={(idx % 3) * 75}>
+              <PlanCard
+                plan={plan}
+                onDelete={(p) => setPlanToDelete(p)}
+              />
+            </Reveal>
           ))}
         </div>
       )}

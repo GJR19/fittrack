@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { SectionLabel } from '../common/SectionLabel';
+import { Reveal } from '../common/Reveal';
 
 const STEPS = [
   {
@@ -27,7 +28,7 @@ export const PlannerIntroSection: React.FC = () => {
       <div className="max-w-[1240px] mx-auto px-5 sm:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           {/* Left Column */}
-          <div className="lg:col-span-5">
+          <Reveal variant="left" className="lg:col-span-5">
             <SectionLabel text="WORKOUT PLANNER" light />
             <h2 className="font-editorial font-black uppercase text-4xl sm:text-5xl text-[#0C1018]">
               PLAN YOUR
@@ -45,29 +46,30 @@ export const PlannerIntroSection: React.FC = () => {
               <span>CREATE A PLAN</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </Link>
-          </div>
+          </Reveal>
 
           {/* Right Column */}
           <div className="lg:col-span-7 divide-y divide-[#DEDAD0]">
             {STEPS.map((step, index) => (
-              <div
-                key={step.num}
-                className={`flex items-start gap-6 sm:gap-10 ${
-                  index === 0 ? 'pb-7' : 'py-7'
-                }`}
-              >
-                <span className="font-mono text-xs font-bold text-[#EF2929] pt-1 shrink-0">
-                  {step.num}
-                </span>
-                <div>
-                  <h3 className="font-display font-extrabold uppercase text-lg text-[#0C1018] tracking-tight">
-                    {step.title}
-                  </h3>
-                  <p className="text-[#4A5568] text-sm mt-1.5 leading-relaxed max-w-xl">
-                    {step.desc}
-                  </p>
+              <Reveal key={step.num} delay={index * 100}>
+                <div
+                  className={`flex items-start gap-6 sm:gap-10 ${
+                    index === 0 ? 'pb-7' : 'py-7'
+                  }`}
+                >
+                  <span className="font-mono text-xs font-bold text-[#EF2929] pt-1 shrink-0">
+                    {step.num}
+                  </span>
+                  <div>
+                    <h3 className="font-display font-extrabold uppercase text-lg text-[#0C1018] tracking-tight">
+                      {step.title}
+                    </h3>
+                    <p className="text-[#4A5568] text-sm mt-1.5 leading-relaxed max-w-xl">
+                      {step.desc}
+                    </p>
+                  </div>
                 </div>
-              </div>
+              </Reveal>
             ))}
           </div>
         </div>

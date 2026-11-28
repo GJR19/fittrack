@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useLocation } from 'react-router-dom';
 import { AlertCircle, Menu, X } from 'lucide-react';
 import { Sidebar } from './Sidebar';
 import { Logo } from '../common/Logo';
@@ -11,6 +12,7 @@ interface AppLayoutProps {
 export const AppLayout: React.FC<AppLayoutProps> = ({ children }) => {
   const [mobileOpen, setMobileOpen] = useState(false);
   const { dataError, clearDataError } = useFitTrackData();
+  const location = useLocation();
 
   return (
     <div className="min-h-screen bg-[#101522] text-white flex flex-col lg:flex-row">
@@ -53,7 +55,9 @@ export const AppLayout: React.FC<AppLayoutProps> = ({ children }) => {
               </button>
             </div>
           )}
-          {children}
+          <div key={location.pathname} className="animate-page-enter">
+            {children}
+          </div>
         </div>
       </main>
     </div>

@@ -1,6 +1,7 @@
 import React, { useMemo } from 'react';
 import { Activity, Clock, Flame } from 'lucide-react';
 import { SectionLabel } from '../components/common/SectionLabel';
+import { Reveal } from '../components/common/Reveal';
 import { StatCard } from '../components/common/StatCard';
 import { AnalyticsCharts } from '../components/analytics/AnalyticsCharts';
 import { useFitTrackData } from '../hooks/useFitTrackData';
@@ -92,110 +93,126 @@ export const AnalyticsPage: React.FC = () => {
 
       {/* 4 KPI Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
-        <StatCard
-          label="TOTAL WORKOUTS"
-          value={metrics.totalWorkouts}
-          icon={<Activity className="w-4 h-4" />}
-        />
-        <StatCard
-          label="TOTAL TIME"
-          value={metrics.totalMinutes}
-          unit="min"
-          icon={<Clock className="w-4 h-4" />}
-        />
-        <StatCard
-          label="EST. CALORIES"
-          value={metrics.totalCalories}
-          unit="kcal"
-          subtext="Estimate, not a measurement"
-          icon={<Flame className="w-4 h-4" />}
-        />
-        <StatCard
-          label="AVG / WEEK"
-          value={metrics.avgPerWeek}
-          unit="/wk"
-          icon={<Activity className="w-4 h-4" />}
-        />
+        <Reveal delay={0}>
+          <StatCard
+            label="TOTAL WORKOUTS"
+            value={metrics.totalWorkouts}
+            icon={<Activity className="w-4 h-4" />}
+          />
+        </Reveal>
+        <Reveal delay={60}>
+          <StatCard
+            label="TOTAL TIME"
+            value={metrics.totalMinutes}
+            unit="min"
+            icon={<Clock className="w-4 h-4" />}
+          />
+        </Reveal>
+        <Reveal delay={120}>
+          <StatCard
+            label="EST. CALORIES"
+            value={metrics.totalCalories}
+            unit="kcal"
+            subtext="Estimate, not a measurement"
+            icon={<Flame className="w-4 h-4" />}
+          />
+        </Reveal>
+        <Reveal delay={180}>
+          <StatCard
+            label="AVG / WEEK"
+            value={metrics.avgPerWeek}
+            unit="/wk"
+            icon={<Activity className="w-4 h-4" />}
+          />
+        </Reveal>
       </div>
 
       {/* Consistency & Streak */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
-        <div className="card-surface p-6">
-          <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#FF8A24]">
-            WORKOUT CONSISTENCY
-          </span>
-          <div className="flex items-baseline gap-3 mt-3">
-            <span className="font-display font-extrabold text-3xl text-white">
-              {metrics.consistencyPct}%
+        <Reveal delay={60}>
+          <div className="card-surface p-6">
+            <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#FF8A24]">
+              WORKOUT CONSISTENCY
             </span>
-            <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#6E7891]">
-              OF THE LAST 8 WEEKS WITH ≥1 WORKOUT
-            </span>
+            <div className="flex items-baseline gap-3 mt-3">
+              <span className="font-display font-extrabold text-3xl text-white">
+                {metrics.consistencyPct}%
+              </span>
+              <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#6E7891]">
+                OF THE LAST 8 WEEKS WITH ≥1 WORKOUT
+              </span>
+            </div>
+            <div className="w-full h-1.5 bg-[#252B3B] mt-5 overflow-hidden">
+              <div
+                className="h-full bg-gradient-fire transition-all duration-300"
+                style={{ width: `${metrics.consistencyPct}%` }}
+              />
+            </div>
           </div>
-          <div className="w-full h-1.5 bg-[#252B3B] mt-5 overflow-hidden">
-            <div
-              className="h-full bg-gradient-fire transition-all duration-300"
-              style={{ width: `${metrics.consistencyPct}%` }}
-            />
-          </div>
-        </div>
+        </Reveal>
 
-        <div className="card-surface p-6">
-          <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#FF8A24]">
-            CURRENT STREAK
-          </span>
-          <div className="flex items-baseline gap-3 mt-3">
-            <span className="font-display font-extrabold text-3xl text-white">
-              {metrics.streak}
+        <Reveal delay={130}>
+          <div className="card-surface p-6">
+            <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#FF8A24]">
+              CURRENT STREAK
             </span>
-            <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#6E7891]">
-              CONSECUTIVE WEEKS TRAINED
-            </span>
+            <div className="flex items-baseline gap-3 mt-3">
+              <span className="font-display font-extrabold text-3xl text-white">
+                {metrics.streak}
+              </span>
+              <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#6E7891]">
+                CONSECUTIVE WEEKS TRAINED
+              </span>
+            </div>
+            <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#6E7891] mt-4">
+              {topExercise
+                ? `MOST LOGGED: ${topExercise.name.toUpperCase()} (${topExercise.sessions} SESSIONS)`
+                : 'NO EXERCISES LOGGED YET'}
+            </p>
           </div>
-          <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#6E7891] mt-4">
-            {topExercise
-              ? `MOST LOGGED: ${topExercise.name.toUpperCase()} (${topExercise.sessions} SESSIONS)`
-              : 'NO EXERCISES LOGGED YET'}
-          </p>
-        </div>
+        </Reveal>
       </div>
 
       {/* Charts */}
-      <AnalyticsCharts history={history} />
+      <Reveal delay={100}>
+        <AnalyticsCharts history={history} />
+      </Reveal>
 
       {/* Most Logged Exercises */}
-      <div className="card-surface p-6">
-        <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#FF8A24]">
-          MOST LOGGED EXERCISES
-        </span>
+      <Reveal delay={100}>
+        <div className="card-surface p-6">
+          <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#FF8A24]">
+            MOST LOGGED EXERCISES
+          </span>
 
-        {metrics.rankedExercises.length === 0 ? (
-          <p className="text-sm text-[#6E7891] mt-4">
-            Complete sessions to populate your most logged movements.
-          </p>
-        ) : (
-          <div className="mt-4 divide-y divide-[#252B3B]">
-            {metrics.rankedExercises.slice(0, 6).map((item, idx) => (
-              <div
-                key={item.name}
-                className="py-3 first:pt-1 last:pb-1 flex items-center justify-between gap-4"
-              >
-                <div className="flex items-center gap-4">
-                  <span className="font-mono text-xs font-bold text-[#EF2929]">
-                    {String(idx + 1).padStart(2, '0')}
-                  </span>
-                  <span className="font-display font-extrabold uppercase text-sm text-white">
-                    {item.name}
+          {metrics.rankedExercises.length === 0 ? (
+            <p className="text-sm text-[#6E7891] mt-4">
+              Complete sessions to populate your most logged movements.
+            </p>
+          ) : (
+            <div className="mt-4 divide-y divide-[#252B3B]">
+              {metrics.rankedExercises.slice(0, 6).map((item, idx) => (
+                <div
+                  key={item.name}
+                  className="py-3 first:pt-1 last:pb-1 flex items-center justify-between gap-4"
+                >
+                  <div className="flex items-center gap-4">
+                    <span className="font-mono text-xs font-bold text-[#EF2929]">
+                      {String(idx + 1).padStart(2, '0')}
+                    </span>
+                    <span className="font-display font-extrabold uppercase text-sm text-white">
+                      {item.name}
+                    </span>
+                  </div>
+                  <span className="font-mono text-xs text-[#A5AEC0]">
+                    {item.sessions} {item.sessions === 1 ? 'session' : 'sessions'}
                   </span>
                 </div>
-                <span className="font-mono text-xs text-[#A5AEC0]">
-                  {item.sessions} {item.sessions === 1 ? 'session' : 'sessions'}
-                </span>
-              </div>
-            ))}
-          </div>
-        )}
-      </div>
+              ))}
+            </div>
+          )}
+        </div>
+      </Reveal>
     </div>
   );
 };

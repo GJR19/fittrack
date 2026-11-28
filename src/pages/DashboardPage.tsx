@@ -2,6 +2,7 @@ import React, { useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { Activity, Clock, Flame, Plus, Zap } from 'lucide-react';
 import { SectionLabel } from '../components/common/SectionLabel';
+import { Reveal } from '../components/common/Reveal';
 import { StatCard } from '../components/common/StatCard';
 import { TodaysWorkoutCard } from '../components/dashboard/TodaysWorkoutCard';
 import { WeeklyActivityChart } from '../components/dashboard/WeeklyActivityChart';
@@ -55,39 +56,53 @@ export const DashboardPage: React.FC = () => {
 
       {/* 4 Stat Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
-        <StatCard
-          label="TOTAL WORKOUTS"
-          value={stats.totalWorkouts}
-          icon={<Activity className="w-4 h-4" />}
-        />
-        <StatCard
-          label="TOTAL DURATION"
-          value={stats.totalMinutes}
-          unit="min"
-          icon={<Clock className="w-4 h-4" />}
-        />
-        <StatCard
-          label="EST. CALORIES"
-          value={stats.totalCalories}
-          unit="kcal"
-          subtext="Estimate, not a measurement"
-          icon={<Flame className="w-4 h-4" />}
-        />
-        <StatCard
-          label="THIS WEEK"
-          value={stats.thisWeek}
-          icon={<Zap className="w-4 h-4" />}
-        />
+        <Reveal delay={0}>
+          <StatCard
+            label="TOTAL WORKOUTS"
+            value={stats.totalWorkouts}
+            icon={<Activity className="w-4 h-4" />}
+          />
+        </Reveal>
+        <Reveal delay={60}>
+          <StatCard
+            label="TOTAL DURATION"
+            value={stats.totalMinutes}
+            unit="min"
+            icon={<Clock className="w-4 h-4" />}
+          />
+        </Reveal>
+        <Reveal delay={120}>
+          <StatCard
+            label="EST. CALORIES"
+            value={stats.totalCalories}
+            unit="kcal"
+            subtext="Estimate, not a measurement"
+            icon={<Flame className="w-4 h-4" />}
+          />
+        </Reveal>
+        <Reveal delay={180}>
+          <StatCard
+            label="THIS WEEK"
+            value={stats.thisWeek}
+            icon={<Zap className="w-4 h-4" />}
+          />
+        </Reveal>
       </div>
 
       {/* Today's Workout */}
-      <TodaysWorkoutCard plan={todaysPlan} />
+      <Reveal delay={100}>
+        <TodaysWorkoutCard plan={todaysPlan} />
+      </Reveal>
 
       {/* Weekly Activity Chart */}
-      <WeeklyActivityChart history={history} />
+      <Reveal delay={140}>
+        <WeeklyActivityChart history={history} />
+      </Reveal>
 
       {/* Recent Activity */}
-      <RecentActivityList history={history} />
+      <Reveal delay={160}>
+        <RecentActivityList history={history} />
+      </Reveal>
     </div>
   );
 };

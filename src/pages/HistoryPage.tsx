@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { Eye, Pencil, Search, Trash2 } from 'lucide-react';
 import { SectionLabel } from '../components/common/SectionLabel';
+import { Reveal } from '../components/common/Reveal';
 import { ConfirmModal } from '../components/common/ConfirmModal';
 import { HistoryDetailModal } from '../components/workouts/HistoryDetailModal';
 import { HistoryEditModal } from '../components/workouts/HistoryEditModal';
@@ -83,7 +84,8 @@ export const HistoryPage: React.FC = () => {
       </div>
 
       {/* Table */}
-      <div className="card-surface mt-5 overflow-x-auto">
+      <Reveal delay={80}>
+        <div className="card-surface mt-5 overflow-x-auto">
         {filtered.length === 0 ? (
           <div className="p-12 text-center">
             <p className="font-display font-extrabold uppercase text-lg text-white">
@@ -161,7 +163,8 @@ export const HistoryPage: React.FC = () => {
             </tbody>
           </table>
         )}
-      </div>
+        </div>
+      </Reveal>
 
       <HistoryDetailModal
         record={viewRecord}

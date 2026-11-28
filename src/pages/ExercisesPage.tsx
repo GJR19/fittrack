@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { EXERCISES } from '../data/exercises';
+import { Reveal } from '../components/common/Reveal';
 import { ExerciseCard } from '../components/exercises/ExerciseCard';
 import { ExerciseFilters } from '../components/exercises/ExerciseFilters';
 
@@ -68,8 +69,10 @@ export const ExercisesPage: React.FC = () => {
         </div>
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
-          {filteredExercises.map((ex) => (
-            <ExerciseCard key={ex.id} exercise={ex} />
+          {filteredExercises.map((ex, idx) => (
+            <Reveal key={ex.id} delay={(idx % 4) * 55}>
+              <ExerciseCard exercise={ex} />
+            </Reveal>
           ))}
         </div>
       )}

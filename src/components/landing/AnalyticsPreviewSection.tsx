@@ -10,6 +10,7 @@ import {
   YAxis,
 } from 'recharts';
 import { SectionLabel } from '../common/SectionLabel';
+import { Reveal } from '../common/Reveal';
 import { LANDING_WEEKLY_PREVIEW_DATA } from '../../data/demoData';
 
 const BULLETS = [
@@ -28,7 +29,7 @@ export const AnalyticsPreviewSection: React.FC = () => {
       <div className="max-w-[1240px] mx-auto px-5 sm:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           {/* Left Copy */}
-          <div className="lg:col-span-5">
+          <Reveal variant="left" className="lg:col-span-5">
             <SectionLabel text="ANALYTICS" />
             <h2 className="font-editorial font-black uppercase text-4xl sm:text-5xl text-white">
               TRACK YOUR
@@ -51,10 +52,10 @@ export const AnalyticsPreviewSection: React.FC = () => {
                 </li>
               ))}
             </ul>
-          </div>
+          </Reveal>
 
           {/* Right Chart Card */}
-          <div className="lg:col-span-7">
+          <Reveal variant="scale" delay={120} className="lg:col-span-7">
             <div className="bg-[#0D121D] border border-[#252B3B] rounded-[2px] p-6">
               <div className="flex items-center justify-between mb-5">
                 <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#FF8A24]">
@@ -122,7 +123,7 @@ export const AnalyticsPreviewSection: React.FC = () => {
                 SAMPLE DATA — YOUR DASHBOARD SHOWS YOUR REAL NUMBERS AFTER YOUR FIRST WORKOUT
               </p>
             </div>
-          </div>
+          </Reveal>
         </div>
       </div>
     </section>
