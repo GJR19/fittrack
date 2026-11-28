@@ -1,0 +1,102 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #0c1018;
+    color: #ffffff;
+    font-family: 'Inter', sans-serif;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: #101522;
+    color: #ffffff;
+    overflow-x: hidden;
+  }
+
+  /* Subtle top crimson accent line seen across the reference screenshots */
+  body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, #ef2929 0%, #ff6b25 55%, #ff8a24 100%);
+    z-index: 100;
+    pointer-events: none;
+  }
+}
+
+@layer components {
+  .btn-fire {
+    @apply bg-gradient-fire text-[#0C1018] font-mono font-bold uppercase tracking-[0.12em] text-[11px] rounded-[4px] transition-all duration-200 inline-flex items-center justify-center gap-2;
+  }
+
+  .btn-fire:hover {
+    filter: brightness(1.08);
+    transform: translateY(-1px);
+  }
+
+  .btn-dark-outline {
+    @apply bg-[#121726]/80 border border-[#252B3B] text-white font-mono font-semibold uppercase tracking-[0.12em] text-[11px] rounded-[4px] transition-all duration-200 inline-flex items-center justify-center gap-2 hover:border-[#FF6B25]/60 hover:bg-[#182034];
+  }
+
+  .card-surface {
+    @apply bg-[#0F1420] border border-[#252B3B] rounded-[2px];
+  }
+
+  .stat-card-surface {
+    @apply bg-[#0F1420] border border-[#252B3B] border-b-[#FF6B25] rounded-[2px];
+  }
+
+  .input-dark {
+    @apply w-full bg-[#0C1018] border border-[#252B3B] rounded-[4px] px-3.5 py-2.5 text-sm text-white placeholder-[#5D667E] focus:outline-none focus:border-[#FF6B25] transition-colors;
+  }
+}
+
+@layer utilities {
+  .font-editorial {
+    font-family: 'Montserrat', sans-serif;
+    letter-spacing: -0.025em;
+    line-height: 0.96;
+  }
+
+  .text-gradient-fire {
+    background: linear-gradient(90deg, #ef2929 0%, #ff6b25 50%, #ff8a24 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .bg-gradient-fire {
+    background: linear-gradient(90deg, #ef2929 0%, #ff6b25 55%, #ff8a24 100%);
+  }
+
+  .bg-gradient-fire-hover:hover {
+    background: linear-gradient(90deg, #ff3a3a 0%, #ff7a38 55%, #ff993b 100%);
+  }
+}
+
+/* Custom sleek dark scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0c1018;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #252b3b;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #364057;
+}
